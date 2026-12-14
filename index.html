@@ -35,7 +35,7 @@
 </main>
 <script>
   // После публикации сервера замени адрес ниже на адрес своего Worker + /api/chat.
-  const API_URL = "https://YOUR-WORKER-NAME.workers.dev/api/chat";
+  const API_URL = "https://wild-wave-0f48.marksysoev59.workers.dev/api/chat";
   const form=document.getElementById('form'),input=document.getElementById('prompt'),chat=document.getElementById('chat');
   const send=document.getElementById('send'),voiceButton=document.getElementById('voice'),voiceStatus=document.getElementById('voiceStatus');
   const connection=document.getElementById('connection');
@@ -47,11 +47,10 @@
     addMessage(value,'user');input.value='';send.disabled=true;voiceButton.disabled=true;
     const pending=addMessage('SMART AI думает…','assistant');
     try{
-      if(API_URL.includes('YOUR-WORKER-NAME'))throw new Error('Сервер ИИ ещё не подключён. Нужна публикация серверной части.');
       const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[...history,{role:'user',content:value}]})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||'Ошибка сервера ('+response.status+').');
-      const answer=data.answer||'Не удалось получить ответ. Попробуй ещё раз.';
+      const answer=data.answer||data.reply||'Не удалось получить ответ. Попробуй ещё раз.';
       pending.textContent=answer;history.push({role:'user',content:value},{role:'assistant',content:answer});
       while(history.length>12)history.shift();
       speak(answer);
