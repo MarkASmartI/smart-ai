@@ -1,300 +1,547 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090914">
-<meta name="description" content="SMART AI — твой умный помощник">
-<link rel="manifest" href="/smart-ai/manifest.json">
-<title>SMART AI — твой умный помощник</title>
-<style>
-:root{--bg:#090914;--panel:#111120;--border:#292940;--text:#f4f3ff;--muted:#9999b5;--purple:#9065ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-button,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{width:270px;background:#0d0d19;border-right:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:14px;flex-shrink:0;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:bold;margin:5px 0 18px}
-.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#a77aff,#5934d4);display:grid;place-items:center}
-.new-chat{width:100%;padding:13px;border:1px solid #55418e;border-radius:12px;background:#211a38;color:white;text-align:left}
-.side-label{font-size:12px;color:var(--muted);margin:12px 0 0;letter-spacing:1px}
-#chatHistory{width:100%;min-height:100px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;outline:none}
-#chatHistory option{background:#171728;color:white}
-.sidebar-tools{display:grid;grid-template-columns:1fr;gap:9px}
-.tool{width:100%;background:#151525;border:1px solid var(--border);border-radius:12px;padding:13px;text-align:left;color:white}
-.tool:hover{border-color:var(--purple)}
-.tool strong{display:block;margin-top:5px}
-.tool-icon{font-size:21px}
-.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.6;padding-top:20px}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
-.topbar{height:65px;flex-shrink:0;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:15px}
-.menu-btn{display:none;background:transparent;border:0;color:white;font-size:24px}
-.top-title{font-size:17px;font-weight:bold}
-.status{margin-left:auto;font-size:12px;color:#8ee5b0}
-.content{width:min(850px,100%);margin:0 auto;padding:35px 22px 190px;flex:1}
-.welcome{text-align:center;margin:80px auto 35px;max-width:550px}
-.spark{font-size:42px;color:#b38aff;margin-bottom:15px}
-.welcome h1{font-size:34px;margin:0 0 12px}
-.welcome h1 span{color:#a98aff}
-.welcome p{color:var(--muted);line-height:1.6}
-.chat{display:flex;flex-direction:column;gap:17px;padding-bottom:20px}
-.message{max-width:85%;padding:14px 17px;border-radius:17px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.message.user{align-self:flex-end;background:linear-gradient(135deg,#6544c8,#8256db);border-bottom-right-radius:5px}
-.message.assistant{align-self:flex-start;background:#19192a;border:1px solid var(--border);border-bottom-left-radius:5px}
-.composer-wrap{position:fixed;z-index:3;left:270px;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 18%);padding:22px 18px 8px}
-.composer{display:flex;align-items:flex-end;gap:10px;padding:12px;background:#171728;border:1px solid #393454;border-radius:19px;box-shadow:0 8px 35px #0005;max-width:814px;margin:0 auto}
-#prompt{flex:1;min-width:0;resize:none;max-height:150px;min-height:28px;background:transparent;color:white;border:0;outline:none;padding:7px;line-height:1.5}
-#prompt::placeholder{color:#85859e}
-.voice,.send{border:0;border-radius:12px;padding:11px;color:white}
-.voice{background:#29263c}
-.send{background:linear-gradient(135deg,#9b72ff,#6844d8);font-weight:bold}
-.send:disabled{opacity:.5}
-.hint,.voice-status{max-width:814px;margin:8px auto 0;text-align:center;color:#85859e;font-size:11px}
-.voice-status{font-size:12px}
-.overlay{display:none}
-@media(max-width:700px){
-.sidebar{position:fixed;z-index:5;top:0;bottom:0;left:0;transform:translateX(-105%);transition:transform .25s;width:280px;box-shadow:10px 0 40px #0008}
-.sidebar.open{transform:translateX(0)}
-.overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:4}
-.menu-btn{display:block}
-.topbar{padding:0 15px}
-.content{padding:24px 14px 190px}
-.welcome{margin:65px auto 30px}
-.welcome h1{font-size:28px}
-.message{max-width:94%}
-.composer-wrap{left:0;right:0;padding:18px 14px 8px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="SMART AI — твой умный помощник">
+  <link rel="manifest" href="/smart-ai/manifest.json">
+  <title>SMART AI — умный помощник</title>
+
+  <style>
+    :root {
+      --bg: #090d18;
+      --panel: #111827;
+      --line: #293650;
+      --text: #f4f7ff;
+      --muted: #9aa8c2;
+      --accent: #8b7cff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, sans-serif;
+    }
+
+    button, textarea { font: inherit; }
+
+    .shell {
+      max-width: 1000px;
+      margin: auto;
+      padding: 18px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 35px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #7669df;
+      font-size: 23px;
+    }
+
+    .status {
+      color: #b6c4dc;
+      font-size: 11px;
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      border-radius: 20px;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 0 auto 28px;
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: #b4aaff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 55px);
+      line-height: 1.1;
+      margin: 15px 0;
+    }
+
+    h1 span { color: #a99dff; }
+
+    .sub {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .workspace {
+      max-width: 800px;
+      margin: auto;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 20px;
+      padding: 15px;
+    }
+
+    .workspace-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 4px 3px 14px;
+    }
+
+    .online { color: #7ee6c9; }
+
+    .chat {
+      min-height: 220px;
+      max-height: 48vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 8px 2px 16px;
+      overscroll-behavior: contain;
+    }
+
+    .welcome {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 25px 10px;
+    }
+
+    .spark {
+      font-size: 28px;
+      color: #a99dff;
+    }
+
+    .message {
+      max-width: 88%;
+      padding: 12px 15px;
+      border-radius: 15px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #6259c4;
+      border-bottom-right-radius: 4px;
+    }
+
+    .assistant {
+      align-self: flex-start;
+      background: #1b2940;
+      border: 1px solid #2b3a56;
+      border-bottom-left-radius: 4px;
+    }
+
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 9px;
+      border: 1px solid #35435e;
+      background: #0b1220;
+      border-radius: 16px;
+    }
+
+    textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 46px;
+      max-height: 110px;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      color: var(--text);
+      background: transparent;
+      padding: 12px 8px;
+    }
+
+    textarea::placeholder { color: #74839f; }
+
+    .send, .voice {
+      border: 0;
+      cursor: pointer;
+      color: white;
+      border-radius: 12px;
+    }
+
+    .send {
+      padding: 13px 12px;
+      background: #7166df;
+      font-weight: 700;
+    }
+
+    .voice {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      background: #172238;
+      border: 1px solid #43516d;
+      font-size: 19px;
+    }
+
+    .voice.listening { background: #7b4d70; }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .voice-status, .hint {
+      text-align: center;
+      font-size: 12px;
+      color: #8998b2;
+      margin: 10px 0 0;
+    }
+
+    .hint { font-size: 11px; }
+
+    .section-title {
+      text-align: center;
+      margin: 35px 0 16px;
+      font-size: 13px;
+      color: #aab7ce;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .tool {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #111a2a;
+      color: var(--text);
+      padding: 15px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .tool:active { background: #202c45; }
+
+    .tool-icon {
+      font-size: 22px;
+      margin-bottom: 9px;
+    }
+
+    .tool strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .tool small {
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      color: #66748d;
+      font-size: 12px;
+      padding: 30px 0 12px;
+    }
+
+    @media (max-width: 650px) {
+      .shell { padding: 14px; }
+      header { margin-bottom: 30px; }
+      .tools { grid-template-columns: 1fr; }
+      .tool {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .tool-icon { margin: 0; }
+      .message { max-width: 94%; }
+      .status { font-size: 10px; }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-<div class="brand"><div class="logo">S</div> SMART AI</div>
-<button class="new-chat" id="newChat" type="button">＋ Новый чат</button>
-<div class="side-label">ИСТОРИЯ ЧАТОВ</div>
-<select id="chatHistory" size="5" aria-label="История чатов">
-<option value="">История чатов</option>
-</select>
-<div class="side-label">ИНСТРУМЕНТЫ</div>
-<div class="sidebar-tools">
-<button class="tool" data-prompt="Помоги придумать идею для школьного проекта." type="button"><div class="tool-icon">💡</div><strong>Генератор идей</strong></button>
-<button class="tool" data-prompt="Объясни мне сложную школьную тему простыми словами и приведи пример." type="button"><div class="tool-icon">📚</div><strong>Помощник в учёбе</strong></button>
-<button class="tool" data-prompt="Переведи фразу Hello, how are you? на русский и объясни её." type="button"><div class="tool-icon">🌐</div><strong>Переводчик</strong></button>
-</div>
-<div class="side-bottom">SMART AI · Версия 1.0<br>Твой умный помощник ✦</div>
-</aside>
-<div class="overlay" id="overlay"></div>
-<main class="main">
-<header class="topbar">
-<button class="menu-btn" id="menuButton" aria-label="Открыть меню">☰</button>
-<div class="top-title">SMART AI</div>
-<div class="status" id="connection">● Сервер ожидает</div>
-</header>
-<section class="content">
-<div class="welcome" id="welcome">
-<div class="spark">✦</div>
-<h1>Привет! Я <span>SMART AI</span></h1>
-<p>Твой умный помощник. Задавай вопросы, учись новому, придумывай идеи и открывай возможности.</p>
-</div>
-<div class="chat" id="chat" aria-live="polite"></div>
-</section>
-<div class="composer-wrap">
-<form class="composer" id="form">
-<textarea id="prompt" rows="1" placeholder="Напиши сообщение..." aria-label="Твоё сообщение"></textarea>
-<button class="voice" id="voice" type="button" aria-label="Голосовой ввод">🎙️</button>
-<button class="send" id="send" type="submit">➤</button>
-</form>
-<div class="voice-status" id="voiceStatus">Нажми на микрофон, чтобы говорить</div>
-<p class="hint">SMART AI может ошибаться. Не отправляй пароли и личные данные.</p>
-</div>
+<main class="shell">
+
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <span>SMART AI</span>
+    </div>
+    <div class="status">ВЕРСИЯ 1.1</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Твой умный помощник</div>
+    <h1>Идеи становятся <span>возможностями</span></h1>
+    <p class="sub">
+      Задавай вопросы, учись новому и обсуждай идеи с SMART AI.
+    </p>
+  </section>
+
+  <section class="workspace">
+    <div class="workspace-top">
+      <span>Новый диалог</span>
+      <span class="online" id="connection">● SMART AI</span>
+    </div>
+
+    <div class="chat" id="chat" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="spark">✦</div>
+        <strong>С чего начнём?</strong><br>
+        Напиши вопрос или выбери инструмент ниже.
+      </div>
+    </div>
+
+    <form class="composer" id="form">
+      <textarea
+        id="prompt"
+        rows="1"
+        placeholder="Напиши свой вопрос..."
+        aria-label="Твоё сообщение"
+      ></textarea>
+
+      <button class="voice" id="voice" type="button">🎙️</button>
+      <button class="send" id="send" type="submit">Отправить ↗</button>
+    </form>
+
+    <div class="voice-status" id="voiceStatus">
+      Нажми 🎙️, чтобы надиктовать вопрос.
+    </div>
+
+    <p class="hint">
+      Не вводи личные данные, пароли или адрес.
+    </p>
+  </section>
+
+  <div class="section-title">ПОПРОБУЙ ИНСТРУМЕНТЫ</div>
+
+  <section class="tools">
+    <button class="tool" data-prompt="Помоги придумать идею для школьного проекта.">
+      <div class="tool-icon">💡</div>
+      <div>
+        <strong>Генератор идей</strong>
+        <small>Найди вдохновение для проекта</small>
+      </div>
+    </button>
+
+    <button class="tool" data-prompt="Объясни мне сложную школьную тему простыми словами и приведи пример.">
+      <div class="tool-icon">📚</div>
+      <div>
+        <strong>Помощник в учёбе</strong>
+        <small>Разберись в сложной теме</small>
+      </div>
+    </button>
+
+    <button class="tool" data-prompt="Переведи фразу Hello, how are you? на русский и объясни её.">
+      <div class="tool-icon">🌐</div>
+      <div>
+        <strong>Переводчик</strong>
+        <small>Переводи и понимай выражения</small>
+      </div>
+    </button>
+  </section>
+
+  <footer>SMART AI © 2026 · Создаём с умом и любопытством</footer>
+
 </main>
-</div>
+
 <script>
-const API_URL="https://wild-wave-0f48.marksysoev59.workers.dev/api/chat";
-const form=document.getElementById("form");
-const input=document.getElementById("prompt");
-const chat=document.getElementById("chat");
-const send=document.getElementById("send");
-const voiceButton=document.getElementById("voice");
-const voiceStatus=document.getElementById("voiceStatus");
-const connection=document.getElementById("connection");
-const chatHistory=document.getElementById("chatHistory");
-const newChatButton=document.getElementById("newChat");
-const sidebar=document.getElementById("sidebar");
-const overlay=document.getElementById("overlay");
-const menuButton=document.getElementById("menuButton");
-const STORAGE_KEY="smart_ai_chats_v1";
-let history=[];
-let savedChats=[];
-let activeChatId=Date.now().toString();
+  const API_URL =
+    "https://wild-wave-0f48.marksysoev59.workers.dev/api/chat";
 
-function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show")}
-menuButton.addEventListener("click",()=>{sidebar.classList.toggle("open");overlay.classList.toggle("show")});
-overlay.addEventListener("click",closeMenu);
+  const form = document.getElementById("form");
+  const input = document.getElementById("prompt");
+  const chat = document.getElementById("chat");
+  const send = document.getElementById("send");
+  const voiceButton = document.getElementById("voice");
+  const voiceStatus = document.getElementById("voiceStatus");
+  const connection = document.getElementById("connection");
 
-function showWelcome(){
-chat.innerHTML="";
-const w=document.createElement("div");
-w.className="welcome";
-w.id="welcome";
-w.innerHTML="<div class='spark'>✦</div><h1>Привет! Я <span>SMART AI</span></h1><p>Твой умный помощник. Задавай вопросы, учись новому и открывай возможности.</p>";
-chat.appendChild(w);
-}
+  const history = [];
 
-function addMessage(text,role){
-const welcome=document.getElementById("welcome");
-if(welcome)welcome.remove();
-const el=document.createElement("div");
-el.className="message "+role;
-el.textContent=text;
-chat.appendChild(el);
-window.scrollTo(0,document.body.scrollHeight);
-return el;
-}
+  function addMessage(text, role) {
+    const welcome = document.getElementById("welcome");
+    if (welcome) welcome.remove();
 
-function renderChatList(){
-chatHistory.innerHTML='<option value="">Выбери чат...</option>';
-savedChats.forEach(c=>{
-const o=document.createElement("option");
-o.value=c.id;
-o.textContent=c.title;
-chatHistory.appendChild(o);
-});
-chatHistory.value=savedChats.some(c=>c.id===activeChatId)?activeChatId:"";
-}
+    const el = document.createElement("div");
+    el.className = "message " + role;
+    el.textContent = text;
 
-function saveCurrentChat(){
-if(!history.length)return;
-let c=savedChats.find(c=>c.id===activeChatId);
-if(!c){c={id:activeChatId,title:"Новый чат",messages:[]};savedChats.unshift(c)}
-c.messages=history.slice();
-const first=history.find(m=>m.role==="user");
-if(first)c.title=first.content.slice(0,30)+(first.content.length>30?"…":"");
-savedChats=savedChats.slice(0,30);
-try{localStorage.setItem(STORAGE_KEY,JSON.stringify(savedChats))}catch(e){}
-renderChatList();
-}
+    chat.appendChild(el);
+    chat.scrollTop = chat.scrollHeight;
 
-function displayCurrentChat(){
-chat.innerHTML="";
-if(!history.length){showWelcome();return}
-history.forEach(m=>addMessage(m.content,m.role));
-}
+    return el;
+  }
 
-function loadSavedChats(){
-try{
-savedChats=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-if(!Array.isArray(savedChats))savedChats=[];
-}catch(e){savedChats=[]}
-if(savedChats.length){
-activeChatId=savedChats[0].id;
-history=savedChats[0].messages||[];
-displayCurrentChat();
-}else{showWelcome()}
-renderChatList();
-}
-loadSavedChats();
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
 
-chatHistory.addEventListener("change",()=>{
-const c=savedChats.find(x=>x.id===chatHistory.value);
-if(!c)return;
-activeChatId=c.id;
-history=c.messages.slice();
-displayCurrentChat();
-closeMenu();
-});
+    window.speechSynthesis.cancel();
 
-newChatButton.addEventListener("click",()=>{
-saveCurrentChat();
-activeChatId=Date.now().toString();
-history=[];
-displayCurrentChat();
-chatHistory.value="";
-closeMenu();
-input.focus();
-});
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "ru-RU";
 
-async function askAI(){
-const question=input.value.trim();
-if(!question)return;
-history.push({role:"user",content:question});
-addMessage(question,"user");
-input.value="";
-input.style.height="auto";
-send.disabled=true;
-const loading=addMessage("SMART AI думает...","assistant");
-try{
-const response=await fetch(API_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({message:question,history:history.slice(-12)})
-});
-if(!response.ok)throw new Error("Ошибка сервера: "+response.status);
-const data=await response.json();
-const answer=data.reply||data.response||data.output||data.message||"Сервер ответил, но не прислал текст.";
-loading.textContent=answer;
-history.push({role:"assistant",content:answer});
-history=history.slice(-12);
-saveCurrentChat();
-connection.textContent="● Сервер работает";
-}catch(error){
-loading.textContent="Не удалось получить ответ. Проверь подключение сервера и попробуй ещё раз.";
-connection.textContent="● Ошибка подключения";
-}finally{
-send.disabled=false;
-input.focus();
-}
-}
+    window.speechSynthesis.speak(utterance);
+  }
 
-form.addEventListener("submit",e=>{e.preventDefault();askAI()});
-input.addEventListener("input",()=>{
-input.style.height="auto";
-input.style.height=Math.min(input.scrollHeight,150)+"px";
-});
-input.addEventListener("keydown",e=>{
-if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}
-});
+  async function askAI() {
+    const value = input.value.trim();
+    if (!value) return;
 
-document.querySelectorAll(".tool").forEach(button=>{
-button.addEventListener("click",()=>{
-input.value=button.dataset.prompt;
-closeMenu();
-form.requestSubmit();
-});
-});
+    addMessage(value, "user");
+    input.value = "";
 
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){
-const recognition=new SpeechRecognition();
-recognition.lang="ru-RU";
-recognition.interimResults=false;
-recognition.onstart=()=>voiceStatus.textContent="Слушаю тебя...";
-recognition.onresult=e=>{
-input.value=e.results[0][0].transcript;
-voiceStatus.textContent="Речь распознана";
-input.focus();
-};
-recognition.onerror=()=>voiceStatus.textContent="Не удалось распознать речь";
-recognition.onend=()=>{
-if(voiceStatus.textContent==="Слушаю тебя...")voiceStatus.textContent="Нажми на микрофон, чтобы говорить";
-};
-voiceButton.addEventListener("click",()=>{
-try{recognition.start()}catch(e){voiceStatus.textContent="Подожди немного и попробуй снова"}
-});
-}else{
-voiceButton.addEventListener("click",()=>{
-voiceStatus.textContent="Голосовой ввод не поддерживается этим браузером";
-});
-}
+    send.disabled = true;
+    voiceButton.disabled = true;
 
-if("serviceWorker" in navigator){
-window.addEventListener("load",()=>{
-navigator.serviceWorker.register("/smart-ai/sw.js")
-.then(()=>console.log("SMART AI приложение готово"))
-.catch(error=>console.log("Ошибка приложения:",error));
-});
-}
+    const pending = addMessage("SMART AI думает…", "assistant");
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: [
+            ...history,
+            { role: "user", content: value }
+          ]
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Ошибка сервера: " + response.status
+        );
+      }
+
+      const answer =
+        data.answer ||
+        data.reply ||
+        "Не удалось получить ответ.";
+
+      pending.textContent = answer;
+
+      history.push(
+        { role: "user", content: value },
+        { role: "assistant", content: answer }
+      );
+
+      while (history.length > 12) {
+        history.shift();
+      }
+
+      speak(answer);
+
+    } catch (error) {
+      pending.textContent = "Пока не могу ответить: " + error.message;
+      connection.textContent = "● Ошибка подключения";
+    } finally {
+      send.disabled = false;
+      voiceButton.disabled = false;
+    }
+  }
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    askAI();
+  });
+
+  document.querySelectorAll(".tool").forEach(button => {
+    button.addEventListener("click", () => {
+      input.value = button.dataset.prompt;
+      input.focus();
+    });
+  });
+
+  const SR =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (SR) {
+    const recognition = new SR();
+    recognition.lang = "ru-RU";
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      voiceButton.classList.add("listening");
+      voiceStatus.textContent = "Слушаю… Говори.";
+    };
+
+    recognition.onresult = event => {
+      input.value = event.results[0][0].transcript;
+      askAI();
+    };
+
+    recognition.onerror = event => {
+      voiceStatus.textContent =
+        event.error === "not-allowed"
+          ? "Разреши доступ к микрофону."
+          : "Не удалось распознать речь. Попробуй ещё раз.";
+    };
+
+    recognition.onend = () => {
+      voiceButton.classList.remove("listening");
+    };
+
+    voiceButton.addEventListener("click", () => {
+      try {
+        recognition.start();
+      } catch (error) {
+        voiceStatus.textContent = "Микрофон уже запускается.";
+      }
+    });
+
+  } else {
+    voiceButton.disabled = true;
+    voiceStatus.textContent = "Голосовой ввод не поддерживается.";
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/smart-ai/sw.js")
+        .catch(error => {
+          console.log("Ошибка Service Worker:", error);
+        });
+    });
+  }
 </script>
+
 </body>
 </html>
