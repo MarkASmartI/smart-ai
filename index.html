@@ -40,8 +40,9 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 .feature{padding:11px 0;border-bottom:1px solid var(--border)}.feature:last-child{border:0}
 .pro-hero{text-align:center;padding:25px 10px}.pro-hero .crown{font-size:48px}.pro-hero h1{font-size:34px;color:#ad8aff}.note{font-size:12px;text-align:center;color:var(--muted);line-height:1.5}
 .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool-tile{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:left}.tool-tile span{font-size:25px;display:block;margin-bottom:8px}
+
 /* Стартовая заставка SMART AI */
-#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#211744 0%,#0b0a18 48%,#070710 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#211744 0%,#0b0a18 48%,#070710 100%);opacity:1;visibility:visible;animation:splashDismiss .25s ease 1s forwards;pointer-events:auto}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-inner{text-align:center;animation:splashRise .85s cubic-bezier(.2,.8,.2,1) both}
 .splash-logo{width:88px;height:88px;margin:0 auto 18px;border-radius:27px;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff;background:linear-gradient(145deg,#b28aff,#5934d4);box-shadow:0 0 28px #8e5cff88,0 0 75px #7040d955;animation:logoPulse 1.6s ease-in-out infinite alternate}
@@ -50,6 +51,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 .splash-loader{width:92px;height:3px;margin:25px auto 0;border-radius:9px;background:#ffffff25;overflow:hidden}
 .splash-loader:after{content:"";display:block;width:40%;height:100%;border-radius:9px;background:#b28aff;animation:loadingSlide .9s ease-in-out infinite alternate}
 @keyframes splashRise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes splashDismiss{to{opacity:0;visibility:hidden;pointer-events:none}}
 @keyframes logoPulse{from{box-shadow:0 0 18px #8e5cff66,0 0 40px #7040d933}to{box-shadow:0 0 32px #a77affaa,0 0 80px #7040d977}}
 @keyframes loadingSlide{from{transform:translateX(0)}to{transform:translateX(150%)}}
 @media(prefers-reduced-motion:reduce){#splash,.splash-inner,.splash-logo,.splash-loader:after{animation:none;transition:none}}
@@ -98,14 +100,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
  </div></div></section>
 
 <section class="screen" id="proScreen"><div class="screen-wrap"><button class="back" data-close>← Вернуться в SMART AI</button><div class="pro-hero"><div class="crown">👑</div><h1>SMART AI PRO</h1><p class="muted">Больше возможностей. Больше идей. Больше свободы.</p></div><div class="card"><h3>✦ Возможности PRO</h3><div class="feature">⚡ Повышенные лимиты запросов</div><div class="feature">🧠 Доступ к продвинутым моделям</div><div class="feature">🎨 Генерация изображений</div><div class="feature">📄 Работа с файлами и документами</div><div class="feature">🚀 Новые функции раньше остальных</div><button class="action" id="subscribeButton" style="width:100%;margin-top:16px">Скоро доступно</button></div><div class="card"><h3>SMART AI FREE</h3><p class="muted">Основной чат, история и инструменты остаются бесплатными.</p></div><p class="note">Это демонстрационная страница. Подписка, оплата и преимущества PRO пока не активны. Нажатие на кнопку не списывает деньги.</p></div></section>
-
 <script>
 const API_URL="https://wild-wave-0f48.marksysoev59.workers.dev/api/chat";
 const $=id=>document.getElementById(id);
 const form=$("form"),input=$("prompt"),chat=$("chat"),send=$("send"),voiceButton=$("voice"),voiceStatus=$("voiceStatus"),connection=$("connection"),chatHistory=$("chatHistory"),sidebar=$("sidebar"),overlay=$("overlay");
 let history=[],savedChats=[],activeChatId=Date.now().toString();
-// Показываем заставку один раз при каждом запуске приложения.
-window.addEventListener("load",()=>{const splash=$("splash");if(!splash)return;setTimeout(()=>splash.classList.add("hide"),1650);setTimeout(()=>splash.remove(),2250)});
+
+// CSS скрывает заставку через 1 секунду; таймер удаляет её окончательно.
+setTimeout(()=>{const splash=$("splash");if(splash)splash.remove()},1400);
+
 function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show")}
 $("menuButton").addEventListener("click",()=>{sidebar.classList.toggle("open");overlay.classList.toggle("show")});overlay.addEventListener("click",closeMenu);
 function openScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));$(id).classList.add("show");closeMenu()}
@@ -113,6 +116,7 @@ function closeScreens(){document.querySelectorAll(".screen").forEach(s=>s.classL
 $("openProfile").onclick=()=>openScreen("profileScreen");$("openSettings").onclick=()=>openScreen("settingsScreen");$("openTools").onclick=()=>openScreen("toolsScreen");$("openPro").onclick=()=>openScreen("proScreen");$("profilePro").onclick=()=>openScreen("proScreen");
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeScreens));
 $("subscribeButton").onclick=()=>alert("SMART AI PRO пока находится в разработке. Оплата не подключена.");
+
 function showWelcome(){chat.innerHTML="";const w=document.createElement("div");w.className="welcome";w.id="welcome";w.innerHTML="<div class='spark'>✦</div><h1>Привет! Я <span>SMART AI</span></h1><p>Твой умный помощник. Задавай вопросы, учись новому и открывай возможности.</p>";chat.appendChild(w)}
 function addMessage(text,role){const w=$("welcome");if(w)w.remove();const el=document.createElement("div");el.className="message "+role;el.textContent=text;chat.appendChild(el);window.scrollTo(0,document.body.scrollHeight);return el}
 function renderChatList(){chatHistory.innerHTML='<option value="">Выбери чат...</option>';savedChats.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.title;chatHistory.appendChild(o)});chatHistory.value=savedChats.some(c=>c.id===activeChatId)?activeChatId:""}
@@ -120,11 +124,80 @@ function saveCurrentChat(){if(!history.length)return;let c=savedChats.find(c=>c.
 function displayCurrentChat(){chat.innerHTML="";if(!history.length){showWelcome();return}history.forEach(m=>addMessage(m.content,m.role))}
 function loadSavedChats(){try{savedChats=JSON.parse(localStorage.getItem("smart_ai_chats_v1")||"[]");if(!Array.isArray(savedChats))savedChats=[]}catch(e){savedChats=[]}if(savedChats.length){activeChatId=savedChats[0].id;history=savedChats[0].messages||[];displayCurrentChat()}else showWelcome();renderChatList()}
 loadSavedChats();
+
 chatHistory.addEventListener("change",()=>{const c=savedChats.find(x=>x.id===chatHistory.value);if(!c)return;activeChatId=c.id;history=c.messages.slice();displayCurrentChat();closeMenu()});
 $("newChat").addEventListener("click",()=>{saveCurrentChat();activeChatId=Date.now().toString();history=[];displayCurrentChat();chatHistory.value="";closeMenu();input.focus()});
-async function askAI(){const question=input.value.trim();if(!question)return;history.push({role:"user",content:question});addMessage(question,"user");input.value="";input.style.height="auto";send.disabled=true;const loading=addMessage("SMART AI думает...","assistant");try{const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,history:history.slice(-12)})});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();const answer=data.reply||data.response||data.output||data.message||"Сервер ответил, но не прислал текст.";loading.textContent=answer;history.push({role:"assistant",content:answer});history=history.slice(-12);saveCurrentChat();connection.textContent="● Сервер работает"}catch(e){loading.textContent="Не удалось получить ответ. Проверь подключение сервера и попробуй ещё раз.";connection.textContent="● Ошибка подключения"}finally{send.disabled=false;input.focus()}}
-form.addEventListener("submit",e=>{e.preventDefault();askAI()});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px"});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+
+async function askAI(){
+ const question=input.value.trim();
+ if(!question)return;
+ history.push({role:"user",content:question});
+ addMessage(question,"user");
+ input.value="";
+ input.style.height="auto";
+ send.disabled=true;
+ const loading=addMessage("SMART AI думает...","assistant");
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,history:history.slice(-12)})});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const data=await response.json();
+  const answer=data.reply||data.response||data.output||data.message||"Сервер ответил, но не прислал текст.";
+  loading.textContent=answer;
+  history.push({role:"assistant",content:answer});
+  history=history.slice(-12);
+  saveCurrentChat();
+  connection.textContent="● Сервер работает";
+ }catch(e){
+  loading.textContent="Не удалось получить ответ. Проверь подключение сервера и попробуй ещё раз.";
+  connection.textContent="● Ошибка подключения";
+ }finally{
+  send.disabled=false;
+  input.focus();
+ }
+}
+
+form.addEventListener("submit",e=>{e.preventDefault();askAI()});
+input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px"});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;closeScreens();closeMenu();input.focus()}));
+
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.lang="ru-RU";recognition.interimResults=false;recognition.onstart=()=>voiceStatus.textContent="Слушаю тебя...";recognition.onresult=e=>{input.value=e.results[0][0].transcript;voiceStatus.textContent="Речь распознана";input.focus()};recognition.onerror=()=>voiceStatus.textContent="Не удалось распознать речь";recognition.onend=()=>{if(voiceStatus.textContent==="Слушаю тебя...")voiceStatus.textContent="Нажми на микрофон, чтобы говорить"};voiceButton.onclick=()=>{try{recognition.start()}catch(e){voiceStatus.textContent="Подожди немного и попробуй снова"}}}else voiceButton.onclick=()=>voiceStatus.textContent="Голосовой ввод не поддерживается этим браузером";
-function applyTheme(theme){document.body.classList.toggle("light",theme==="light");$("themeSelect").value=theme;try{localStorage.setItem("smar
+if(SpeechRecognition){
+ const recognition=new SpeechRecognition();
+ recognition.lang="ru-RU";
+ recognition.interimResults=false;
+ recognition.onstart=()=>voiceStatus.textContent="Слушаю тебя...";
+ recognition.onresult=e=>{input.value=e.results[0][0].transcript;voiceStatus.textContent="Речь распознана";input.focus()};
+ recognition.onerror=()=>voiceStatus.textContent="Не удалось распознать речь";
+ recognition.onend=()=>{if(voiceStatus.textContent==="Слушаю тебя...")voiceStatus.textContent="Нажми на микрофон, чтобы говорить"};
+ voiceButton.onclick=()=>{try{recognition.start()}catch(e){voiceStatus.textContent="Подожди немного и попробуй снова"}}
+}else{
+ voiceButton.onclick=()=>voiceStatus.textContent="Голосовой ввод не поддерживается этим браузером";
+}
+
+function applyTheme(theme){document.body.classList.toggle("light",theme==="light");$("themeSelect").value=theme;try{localStorage.setItem("smart_ai_theme",theme)}catch(e){}}
+let savedTheme="dark";try{savedTheme=localStorage.getItem("smart_ai_theme")||"dark"}catch(e){}
+applyTheme(savedTheme);
+$("themeSelect").addEventListener("change",e=>applyTheme(e.target.value));
+
+let profileName="";try{profileName=localStorage.getItem("smart_ai_profile_name")||""}catch(e){}
+$("profileName").value=profileName;
+$("saveProfile").onclick=()=>{const name=$("profileName").value.trim();try{localStorage.setItem("smart_ai_profile_name",name)}catch(e){}alert("Профиль сохранён на этом устройстве.")};
+
+$("clearHistory").onclick=()=>{
+ if(!confirm("Удалить всю историю чатов на этом устройстве?"))return;
+ savedChats=[];
+ history=[];
+ activeChatId=Date.now().toString();
+ try{localStorage.removeItem("smart_ai_chats_v1")}catch(e){}
+ renderChatList();
+ displayCurrentChat();
+ alert("История чатов удалена.")
+};
+
+if("serviceWorker"in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/smart-ai/sw.js").catch(e=>console.log("Service worker:",e)))
+}
+</script>
+</body>
+</html>
