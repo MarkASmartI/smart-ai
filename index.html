@@ -70,7 +70,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tool-tile{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:left}
 .tool-tile span{font-size:25px;display:block;margin-bottom:8px}
-#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#211744 0%,#0b0a18 48%,#070710 100%);opacity:1;visibility:visible;transition:opacity .25s ease,visibility .25s ease}
+#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#211744 0%,#0b0a18 48%,#070710 100%);opacity:1;visibility:visible;transition:opacity .25s ease,visibility .25s ease;animation:splashAutoHide .3s ease 1.4s forwards}
 #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
 .splash-inner{text-align:center;animation:splashRise .85s cubic-bezier(.2,.8,.2,1) both}
 .splash-logo{width:88px;height:88px;margin:0 auto 18px;border-radius:27px;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff;background:linear-gradient(145deg,#b28aff,#5934d4);box-shadow:0 0 28px #8e5cff88,0 0 75px #7040d955;animation:logoPulse 1.6s ease-in-out infinite alternate}
@@ -78,185 +78,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
 .splash-tagline{margin-top:10px;font-size:13px;letter-spacing:1px;color:#c8b9ee}
 .splash-loader{width:92px;height:3px;margin:25px auto 0;border-radius:9px;background:#ffffff25;overflow:hidden}
 .splash-loader:after{content:"";display:block;width:40%;height:100%;border-radius:9px;background:#b28aff;animation:loadingSlide .9s ease-in-out infinite alternate}
-@keyframes splashRise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes logoPulse{from{box-shadow:0 0 18px #8e5cff66,0 0 40px #7040d933}to{box-shadow:0 0 32px #a77affaa,0 0 80px #7040d977}}
-@keyframes loadingSlide{from{transform:translateX(0)}to{transform:translateX(150%)}}
-@media(prefers-reduced-motion:reduce){#splash,.splash-inner,.splash-logo,.splash-loader:after{animation:none;transition:none}}
-@media(max-width:700px){
-.sidebar{position:fixed;z-index:6;top:0;bottom:0;left:0;transform:translateX(-105%);transition:transform .2s;width:280px;box-shadow:10px 0 40px #0008}
-.sidebar.open{transform:translateX(0)}
-.overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:5}
-.menu-btn{display:block}.topbar{padding:0 13px}.content{padding:20px 14px 180px}
-.welcome{margin:clamp(60px,15vh,120px) auto 25px}.welcome h1{font-size:26px}
-.message{max-width:94%}.composer-wrap{left:0;padding:28px 12px 9px}
-.screen{padding:14px}.status{font-size:10px}
-}
-
-/* Дополнительная полировка интерфейса SMART AI */
-:root{--bg:#212121;--panel:#171717;--panel2:#2f2f2f;--border:#383838;--text:#ececec;--muted:#a3a3a3;--purple:#a78bfa;--input:#303030}
-body{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
-.sidebar{border:0;background:#171717;padding:12px 10px 10px;gap:5px}
-.brand{font-size:18px;padding:8px 10px 17px;letter-spacing:-.3px}
-.logo{width:29px;height:29px;border-radius:9px;box-shadow:0 0 18px #8b5cf633}
-.new-chat{border:1px solid #454545;background:transparent;border-radius:10px;padding:11px 13px;font-size:14px;transition:background .15s,border-color .15s}
-.new-chat:hover{background:#292929;border-color:#5a5a5a}
-.navbtn,.tool{border-radius:9px;padding:10px 12px;font-size:14px;transition:background .15s}
-.side-label{font-size:11px;letter-spacing:.35px;color:#8f8f8f;padding:17px 10px 6px}
-#chatHistory{min-height:120px;max-height:34vh;overflow-y:auto;scrollbar-width:thin;padding:4px 5px}
-#chatHistory option{padding:9px 8px;border-radius:7px;margin:1px 0}
-#chatHistory option:checked{background:#343434 linear-gradient(0deg,#343434,#343434);color:#fff}
-.pro-open{border:1px solid #5b4b83;background:linear-gradient(110deg,#3b2c5e,#29213d);border-radius:10px;font-size:13px}
-.side-bottom{font-size:11px;color:#888}
-.topbar{height:56px;padding:0 25px;background:var(--bg);border-bottom:1px solid #ffffff08}
-.top-title{font-size:16px;font-weight:650;letter-spacing:-.25px}
-.status{font-size:10px;opacity:.72}
-.content{width:min(820px,100%);padding:28px 28px 190px}
-.chat{gap:30px}
-.welcome{margin:clamp(90px,19vh,170px) auto 30px}
-.welcome h1{font-size:30px;letter-spacing:-.9px}
-.welcome p{font-size:15px;color:#a1a1aa}
-.message{font-size:15px;line-height:1.7}
-.message.user{border-radius:18px;border-bottom-right-radius:5px;padding:11px 16px;background:#303030;border:0}
-.message.assistant{padding:2px 0;max-width:100%}
-.composer-wrap{padding:28px 22px 12px;background:linear-gradient(transparent,var(--bg) 25%)}
-.composer{border-radius:27px;background:#303030;border:1px solid #444;padding:9px 11px;box-shadow:0 5px 25px #0002}
-#prompt{font-size:15px;padding:9px 6px}
-.send{background:#fff;color:#111;width:36px;height:36px;flex-basis:36px}
-.voice{width:36px;height:36px;flex-basis:36px}
-.hint{font-size:11px;color:#858585}
-@media(max-width:700px){
-.sidebar{width:285px}
-.topbar{padding:0 12px}
-.content{padding:18px 14px 175px}
-.composer-wrap{padding:25px 10px 8px}
-.composer{border-radius:24px}
-.welcome{margin:clamp(65px,16vh,125px) auto 25px}
-.welcome h1{font-size:27px}
-}
-</style>
-</head>
-<body>
-<div id="splash">
- <div class="splash-inner">
-  <div class="splash-logo">S</div>
-  <div class="splash-name">SMART AI</div>
-  <div class="splash-tagline">Твой умный помощник</div>
-  <div class="splash-loader"></div>
- </div>
-</div>
-<div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">S</div><span>SMART AI</span></div>
- <button class="new-chat" id="newChat">＋ Новый чат</button>
- <button class="navbtn" id="openTools">✦ Инструменты</button>
- <button class="navbtn" id="openProfile">👤 Профиль</button>
- <button class="navbtn" id="openSettings">⚙ Настройки</button>
- <button class="pro-open" id="openPro">✦ SMART AI PRO</button>
- <div class="side-label">ИСТОРИЯ ЧАТОВ</div>
- <select id="chatHistory" size="5" aria-label="История чатов"><option value="">Пока нет чатов</option></select>
- <div class="side-bottom">SMART AI · Твой умный помощник</div>
-</aside>
-<div class="overlay" id="overlay"></div>
-<main class="main">
- <header class="topbar">
-  <button class="menu-btn" id="menuButton" aria-label="Открыть меню">☰</button>
-  <div class="top-title">SMART AI <span style="font-size:11px;color:#a78bfa">▾</span></div>
-  <div class="status" id="connection">● Готов к работе</div>
- </header>
- <div class="content"><div class="chat" id="chat">
-  <div class="welcome" id="welcome"><div class="spark">✦</div><h1>Привет! Я <span>SMART AI</span></h1><p>Чем могу помочь? Задавай вопросы, разбирайся в сложных темах и создавай новое.</p></div>
- </div></div>
- <div class="composer-wrap">
-  <form class="composer" id="form">
-   <button class="voice" type="button" id="voice" title="Голосовой ввод">🎙</button>
-   <textarea id="prompt" rows="1" placeholder="Спроси что угодно" aria-label="Сообщение"></textarea>
-   <button class="send" id="send" type="submit" aria-label="Отправить">↑</button>
-  </form>
-  <div class="voice-status" id="voiceStatus">Нажми на микрофон, чтобы говорить</div>
-  <div class="hint">SMART AI может ошибаться. Проверяй важную информацию.</div>
- </div>
-</main>
-</div>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090914">
-<meta name="color-scheme" content="dark light">
-<meta name="description" content="SMART AI — твой умный помощник">
-<link rel="manifest" href="/smart-ai/manifest.json">
-<title>SMART AI — твой умный помощник</title>
-<style>
-:root{--bg:#212121;--panel:#171717;--panel2:#2b2b2b;--border:#3b3b3b;--text:#ececec;--muted:#a1a1aa;--purple:#9b8cff;--input:#303030}
-body.light{--bg:#fff;--panel:#f7f7f8;--panel2:#f0f0f0;--border:#dedede;--text:#202123;--muted:#666;--input:#f4f4f4}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-body{min-height:100vh;transition:background .18s,color .18s}
-button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{width:260px;flex:0 0 260px;background:var(--panel);padding:12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;border-right:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;padding:10px 9px 16px}
-.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#a78bfa,#6d4aff);display:grid;place-items:center;color:#fff;font-weight:800}
-.new-chat,.navbtn,.tool{width:100%;border:0;border-radius:9px;background:transparent;text-align:left;padding:11px 12px;color:var(--text);font-size:14px}
-.new-chat{border:1px solid var(--border);margin-bottom:5px}
-.new-chat:hover,.navbtn:hover,.tool:hover{background:var(--panel2)}
-.navbtn{color:var(--text)}
-.pro-open{width:100%;border:0;border-radius:9px;background:#3c315f;color:#e8ddff;padding:11px;text-align:left;font-weight:700;margin:3px 0}
-.side-label{font-size:11px;color:var(--muted);padding:12px 9px 3px;letter-spacing:.5px}
-#chatHistory{width:100%;height:auto;min-height:86px;background:transparent;color:var(--text);border:0;border-radius:8px;padding:5px;font-size:13px;outline:none}
-#chatHistory option{background:var(--panel);color:var(--text)}
-.sidebar-tools{display:grid;gap:2px}
-.tool{padding:9px 10px;display:flex;align-items:center;gap:10px}
-.tool strong{font-weight:500}.tool-icon{font-size:17px}
-.side-bottom{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.6;padding:13px 9px;border-top:1px solid var(--border)}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh;position:relative}
-.topbar{height:58px;display:flex;align-items:center;padding:0 22px;gap:13px;flex-shrink:0;background:var(--bg);position:sticky;top:0;z-index:2}
-.menu-btn{display:none;background:transparent;border:0;font-size:22px;padding:7px}
-.top-title{font-size:16px;font-weight:600}
-.status{margin-left:auto;font-size:11px;color:var(--muted)}
-.content{width:min(790px,100%);margin:0 auto;padding:24px 24px 190px;flex:1}
-.chat{display:flex;flex-direction:column;gap:26px}
-.welcome{text-align:center;margin:clamp(70px,16vh,150px) auto 30px;max-width:620px}
-.spark{font-size:35px;color:#a78bfa}
-.welcome h1{font-size:30px;font-weight:600;margin:14px 0}.welcome h1 span{color:var(--purple)}
-.welcome p{color:var(--muted);line-height:1.6;font-size:15px}
-.message{max-width:85%;padding:13px 17px;border-radius:19px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.message.user{align-self:flex-end;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-bottom-right-radius:6px}
-.message.assistant{align-self:flex-start;max-width:100%;padding:4px 2px;background:transparent;color:var(--text);border:0;border-radius:0}
-.composer-wrap{position:fixed;z-index:3;left:260px;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding:35px 22px 12px}
-.composer{display:flex;align-items:flex-end;gap:9px;padding:10px 12px;background:var(--input);border:1px solid var(--border);border-radius:24px;max-width:790px;margin:auto;box-shadow:0 3px 18px #00000012}
-#prompt{flex:1;min-width:0;resize:none;max-height:160px;min-height:30px;background:transparent;color:var(--text);border:0;outline:0;padding:8px 5px;line-height:1.5;font-size:15px}
-#prompt::placeholder{color:var(--muted)}
-.voice,.send{border:0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px}
-.voice{background:transparent;color:var(--text);font-size:18px}.voice:hover{background:var(--panel2)}
-.send{background:var(--text);color:var(--bg);font-size:20px;font-weight:bold}.send:disabled{opacity:.45}
-.hint,.voice-status{max-width:790px;margin:8px auto 0;text-align:center;color:var(--muted);font-size:11px}
-.voice-status{font-size:11px}
-.overlay{display:none}
-.screen{display:none;position:fixed;inset:0;z-index:12;background:var(--bg);overflow:auto;padding:20px}
-.screen.show{display:block}.screen-wrap{max-width:650px;margin:12px auto 40px}
-.back{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:11px 15px}
-.page-title{font-size:30px;margin:25px 0 8px}.muted{color:var(--muted);line-height:1.55}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:18px;margin:14px 0}
-.card h3{margin-top:0}.field{display:grid;gap:7px;margin:13px 0}
-.field input,.field select{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%}
-.action{background:var(--text);border:0;color:var(--bg);border-radius:11px;padding:12px 16px;font-weight:bold}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-.feature{padding:11px 0;border-bottom:1px solid var(--border)}.feature:last-child{border:0}
-.pro-hero{text-align:center;padding:25px 10px}.pro-hero .crown{font-size:48px}.pro-hero h1{font-size:34px;color:#a78bfa}
-.note{font-size:12px;text-align:center;color:var(--muted);line-height:1.5}
-.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tool-tile{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:15px;text-align:left}
-.tool-tile span{font-size:25px;display:block;margin-bottom:8px}
-#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#211744 0%,#0b0a18 48%,#070710 100%);opacity:1;visibility:visible;transition:opacity .25s ease,visibility .25s ease}
-#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.splash-inner{text-align:center;animation:splashRise .85s cubic-bezier(.2,.8,.2,1) both}
-.splash-logo{width:88px;height:88px;margin:0 auto 18px;border-radius:27px;display:grid;place-items:center;font-size:52px;font-weight:800;color:#fff;background:linear-gradient(145deg,#b28aff,#5934d4);box-shadow:0 0 28px #8e5cff88,0 0 75px #7040d955;animation:logoPulse 1.6s ease-in-out infinite alternate}
-.splash-name{font-size:27px;font-weight:800;letter-spacing:3px;color:#fff}
-.splash-tagline{margin-top:10px;font-size:13px;letter-spacing:1px;color:#c8b9ee}
-.splash-loader{width:92px;height:3px;margin:25px auto 0;border-radius:9px;background:#ffffff25;overflow:hidden}
-.splash-loader:after{content:"";display:block;width:40%;height:100%;border-radius:9px;background:#b28aff;animation:loadingSlide .9s ease-in-out infinite alternate}
+@keyframes splashAutoHide{to{opacity:0;visibility:hidden;pointer-events:none}}
 @keyframes splashRise{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes logoPulse{from{box-shadow:0 0 18px #8e5cff66,0 0 40px #7040d933}to{box-shadow:0 0 32px #a77affaa,0 0 80px #7040d977}}
 @keyframes loadingSlide{from{transform:translateX(0)}to{transform:translateX(150%)}}
@@ -371,7 +193,7 @@ const $=id=>document.getElementById(id);
 const form=$("form"),input=$("prompt"),chat=$("chat"),send=$("send"),voiceButton=$("voice"),voiceStatus=$("voiceStatus"),connection=$("connection"),chatHistory=$("chatHistory"),sidebar=$("sidebar"),overlay=$("overlay");
 let history=[],savedChats=[],activeChatId=Date.now().toString();
 // Показываем заставку один раз при каждом запуске приложения.
-document.addEventListener("DOMContentLoaded",()=>{const splash=$("splash");if(!splash)return;setTimeout(()=>{splash.classList.add("hide");setTimeout(()=>splash.remove(),300)},1000)});
+(()=>{const splash=$("splash");if(splash){setTimeout(()=>{splash.classList.add("hide");setTimeout(()=>splash.remove(),300)},900)}})();
 function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show")}
 $("menuButton").addEventListener("click",()=>{sidebar.classList.toggle("open");overlay.classList.toggle("show")});overlay.addEventListener("click",closeMenu);
 function openScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));$(id).classList.add("show");closeMenu()}
@@ -380,26 +202,4 @@ $("openProfile").onclick=()=>openScreen("profileScreen");$("openSettings").oncli
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeScreens));
 $("subscribeButton").onclick=()=>alert("SMART AI PRO пока находится в разработке. Оплата не подключена.");
 function showWelcome(){chat.innerHTML="";const w=document.createElement("div");w.className="welcome";w.id="welcome";w.innerHTML="<div class='spark'>✦</div><h1>Привет! Я <span>SMART AI</span></h1><p>Чем могу помочь? Задавай вопросы, разбирайся в сложных темах и создавай новое.</p>";chat.appendChild(w)}
-function addMessage(text,role){const w=$("welcome");if(w)w.remove();const el=document.createElement("div");el.className="message "+role;el.textContent=text;chat.appendChild(el);window.scrollTo(0,document.body.scrollHeight);return el}
-function renderChatList(){chatHistory.innerHTML='<option value="">Выбери чат...</option>';savedChats.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.title;chatHistory.appendChild(o)});chatHistory.value=savedChats.some(c=>c.id===activeChatId)?activeChatId:""}
-function saveCurrentChat(){if(!history.length)return;let c=savedChats.find(c=>c.id===activeChatId);if(!c){c={id:activeChatId,title:"Новый чат",messages:[]};savedChats.unshift(c)}c.messages=history.slice();const first=history.find(m=>m.role==="user");if(first)c.title=first.content.slice(0,30)+(first.content.length>30?"…":"");savedChats=savedChats.slice(0,30);try{localStorage.setItem("smart_ai_chats_v1",JSON.stringify(savedChats))}catch(e){}renderChatList()}
-function displayCurrentChat(){chat.innerHTML="";if(!history.length){showWelcome();return}history.forEach(m=>addMessage(m.content,m.role))}
-function loadSavedChats(){try{savedChats=JSON.parse(localStorage.getItem("smart_ai_chats_v1")||"[]");if(!Array.isArray(savedChats))savedChats=[]}catch(e){savedChats=[]}if(savedChats.length){activeChatId=savedChats[0].id;history=savedChats[0].messages||[];displayCurrentChat()}else showWelcome();renderChatList()}
-loadSavedChats();
-chatHistory.addEventListener("change",()=>{const c=savedChats.find(x=>x.id===chatHistory.value);if(!c)return;activeChatId=c.id;history=c.messages.slice();displayCurrentChat();closeMenu()});
-$("newChat").addEventListener("click",()=>{saveCurrentChat();activeChatId=Date.now().toString();history=[];displayCurrentChat();chatHistory.value="";closeMenu();input.focus()});
-async function askAI(){const question=input.value.trim();if(!question)return;history.push({role:"user",content:question});addMessage(question,"user");input.value="";input.style.height="auto";send.disabled=true;const loading=addMessage("SMART AI думает...","assistant");try{const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,history:history.slice(-12)})});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();const answer=data.reply||data.response||data.output||data.message||"Сервер ответил, но не прислал текст.";loading.textContent=answer;history.push({role:"assistant",content:answer});history=history.slice(-12);saveCurrentChat();connection.textContent="● Сервер работает"}catch(e){loading.textContent="Не удалось получить ответ. Проверь подключение сервера и попробуй ещё раз.";connection.textContent="● Ошибка подключения"}finally{send.disabled=false;input.focus()}}
-form.addEventListener("submit",e=>{e.preventDefault();askAI()});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px"});input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
-document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.prompt;closeScreens();closeMenu();input.focus()}));
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){const recognition=new SpeechRecognition();recognition.lang="ru-RU";recognition.interimResults=false;recognition.onstart=()=>voiceStatus.textContent="Слушаю тебя...";recognition.onresult=e=>{input.value=e.results[0][0].transcript;voiceStatus.textContent="Речь распознана";input.focus()};recognition.onerror=()=>voiceStatus.textContent="Не удалось распознать речь";recognition.onend=()=>{if(voiceStatus.textContent==="Слушаю тебя...")voiceStatus.textContent="Нажми на микрофон, чтобы говорить"};voiceButton.onclick=()=>{try{recognition.start()}catch(e){voiceStatus.textContent="Подожди немного и попробуй снова"}}}else voiceButton.onclick=()=>voiceStatus.textContent="Голосовой ввод не поддерживается этим браузером";
-function applyTheme(theme){document.body.classList.toggle("light",theme==="light");$("themeSelect").value=theme;try{localStorage.setItem("smart_ai_theme",theme)}catch(e){}}
-let savedTheme="dark";try{savedTheme=localStorage.getItem("smart_ai_theme")||"dark"}catch(e){}applyTheme(savedTheme);
-$("themeSelect").addEventListener("change",e=>applyTheme(e.target.value));
-let profileName="";try{profileName=localStorage.getItem("smart_ai_profile_name")||""}catch(e){}$("profileName").value=profileName;
-$("saveProfile").onclick=()=>{const name=$("profileName").value.trim();try{localStorage.setItem("smart_ai_profile_name",name)}catch(e){}alert("Профиль сохранён на этом устройстве.")};
-$("clearHistory").onclick=()=>{if(!confirm("Удалить всю историю чатов на этом устройстве?"))return;savedChats=[];history=[];activeChatId=Date.now().toString();try{localStorage.removeItem("smart_ai_chats_v1")}catch(e){}renderChatList();displayCurrentChat();alert("История чатов удалена.")};
-if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/smart-ai/sw.js").catch(e=>console.log("Service worker:",e)))}
-</script>
-</body>
-</html>
+function addMessage(text,role){const w=$("welcome");if(w)w.remove();const el=document.createElement("div");el.className="message "+role;el.textContent=text;chat.appendChild(el);win
