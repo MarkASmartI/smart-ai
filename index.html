@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,25 +5,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090817">
 <link rel="manifest" href="./manifest.json">
-<title>SMART AI 4.0</title>
+<title>SMART AI</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090817;color:#f7f5ff;font-family:Arial,sans-serif;height:100dvh;overflow:hidden}
 button,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 
-/* Быстрый плавный вход */
+/* Экран загрузки */
+#splash{
+ position:fixed;inset:0;z-index:1000;
+ background:radial-gradient(ellipse at center,#211747 0%,#100d25 48%,#080713 100%);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ transition:opacity .3s ease,visibility .3s ease;
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-logo{
+ width:88px;height:88px;border-radius:27px;
+ display:grid;place-items:center;
+ font-size:53px;font-weight:bold;color:white;
+ background:linear-gradient(145deg,#c7a8ff,#7044df 55%,#382078);
+ box-shadow:0 0 25px #9b70ff88,0 0 70px #7849e955;
+ animation:logoPulse .8s ease-in-out infinite alternate;
+}
+@keyframes logoPulse{
+ from{transform:scale(.94);box-shadow:0 0 18px #9b70ff66}
+ to{transform:scale(1.04);box-shadow:0 0 38px #9b70ffcc,0 0 75px #7849e966}
+}
+.splash-title{margin-top:24px;font-size:25px;font-weight:bold;letter-spacing:4px}
+.splash-sub{font-size:12px;color:#a99acb;margin-top:9px;letter-spacing:2px}
+.loader{width:145px;height:3px;background:#ffffff20;border-radius:10px;margin-top:34px;overflow:hidden}
+.loader-bar{height:100%;width:0;background:#b69aff;border-radius:10px;animation:load .8s ease-out forwards;box-shadow:0 0 12px #b69aff}
+@keyframes load{to{width:100%}}
+.splash-caption{font-size:10px;color:#77708f;margin-top:13px;letter-spacing:1px}
+
+/* Приложение */
 .app{
- height:100%;
- display:flex;
- position:relative;
- opacity:0;
- transform:translateY(9px);
- animation:smartEnter .45s ease-out forwards;
+ height:100%;display:flex;position:relative;
+ opacity:0;transform:translateY(7px);
 }
-@keyframes smartEnter{
- to{opacity:1;transform:translateY(0)}
-}
+.app.ready{animation:appEnter .35s ease-out forwards}
+@keyframes appEnter{to{opacity:1;transform:translateY(0)}}
 
 .sidebar{width:270px;flex:none;background:#0e0c1e;padding:16px;display:flex;flex-direction:column;gap:11px;border-right:1px solid #ffffff18;z-index:20}
 .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:bold}
@@ -48,10 +69,7 @@ button{cursor:pointer}
 .content{flex:1;overflow-y:auto;padding:22px 14px}
 .chat{max-width:800px;min-height:100%;margin:auto;display:flex;flex-direction:column}
 .welcome{text-align:center;margin:auto auto 25px;max-width:540px;animation:welcomeEnter .5s ease-out both}
-@keyframes welcomeEnter{
- from{opacity:0;transform:translateY(10px)}
- to{opacity:1;transform:translateY(0)}
-}
+@keyframes welcomeEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .orb{width:90px;height:90px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;font-size:43px;background:radial-gradient(circle at 35% 30%,#e2d5ff,#8959f5 50%,#282052);box-shadow:0 0 35px #8054ee33}
 h1{font-size:29px;margin:0 0 12px}
 .sub{color:#a29bbd;line-height:1.6}
@@ -111,12 +129,21 @@ h1{font-size:29px;margin:0 0 12px}
  .robot-stage{height:280px}
 }
 @media(prefers-reduced-motion:reduce){
- .app,.welcome,.robot{animation:none}
+ .app,.welcome,.robot,.splash-logo{animation:none}
 }
 </style>
 </head>
 <body>
-<div class="app">
+
+<div id="splash">
+ <div class="splash-logo">S</div>
+ <div class="splash-title">SMART AI</div>
+ <div class="splash-sub">ТВОЙ УМНЫЙ ПОМОЩНИК</div>
+ <div class="loader"><div class="loader-bar"></div></div>
+ <div class="splash-caption">ЗАГРУЗКА...</div>
+</div>
+
+<div class="app" id="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="logo">S</div>SMART AI</div>
  <button class="newchat" id="newChat">＋ Новый чат</button>
@@ -126,14 +153,14 @@ h1{font-size:29px;margin:0 0 12px}
  <div class="side-title">ИСТОРИЯ РАЗГОВОРОВ</div>
  <div class="history-list" id="historyList"></div>
  <div class="side-bottom">
-  <div class="profile"><div class="avatar">👤</div><div>Пользователь<br><small>SMART AI 4.0</small></div></div>
+  <div class="profile"><div class="avatar">👤</div><div>Пользователь<br><small>SMART AI</small></div></div>
  </div>
 </aside>
 <div class="overlay" id="overlay"></div>
 <main class="main">
  <header class="topbar">
   <button class="menu-button" id="menuButton">☰</button>
-  <div><div class="topname">SMART AI</div><div class="status">Версия 4.0 · Твой умный помощник</div></div>
+  <div><div class="topname">SMART AI</div><div class="status">Твой умный помощник</div></div>
  </header>
  <section class="content" id="chatScreen">
   <div class="chat">
@@ -189,18 +216,15 @@ const messages=$("messages"),welcome=$("welcome");
 let chats=[],currentId=null,recognition=null,listening=false;
 
 function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-
 function save(){
- try{localStorage.setItem("smart_ai_chats_v4",JSON.stringify(chats));}catch(e){}
+ try{localStorage.setItem("smart_ai_chats_v4",JSON.stringify(chats))}catch(e){}
 }
-
 function load(){
  try{
   const data=JSON.parse(localStorage.getItem("smart_ai_chats_v4")||"[]");
   if(Array.isArray(data))chats=data.filter(c=>c&&typeof c.id==="string"&&Array.isArray(c.messages));
  }catch(e){chats=[]}
 }
-
 function current(){return chats.find(c=>c.id===currentId)||null}
 function closeMenu(){sidebar.classList.remove("open");overlay.classList.remove("show")}
 
@@ -211,7 +235,6 @@ function showChat(){
  composerWrap.style.display="block";
  closeMenu();
 }
-
 function showRobot(){
  stopRobot();
  chatScreen.style.display="none";
@@ -219,7 +242,6 @@ function showRobot(){
  robotScreen.classList.add("show");
  closeMenu();
 }
-
 function renderHistory(){
  const list=$("historyList");list.innerHTML="";
  chats.forEach(chat=>{
@@ -237,25 +259,22 @@ function renderHistory(){
    chats=chats.filter(c=>c.id!==chat.id);
    if(currentId===chat.id)currentId=null;
    save();renderHistory();
-   if(!currentId){createChat();}
+   if(!currentId)createChat();
   });
   row.append(name,del);
   row.addEventListener("click",()=>openChat(chat.id));
   list.appendChild(row);
  });
 }
-
 function createChat(){
  const chat={id:makeId(),title:"Новый разговор",messages:[],updated:Date.now()};
  chats.unshift(chat);currentId=chat.id;
  save();renderHistory();renderChat();showChat();
 }
-
 function openChat(id){
  if(!chats.some(c=>c.id===id))return;
  currentId=id;renderHistory();renderChat();showChat();
 }
-
 function renderChat(){
  messages.innerHTML="";
  const chat=current();
@@ -263,7 +282,6 @@ function renderChat(){
  welcome.style.display=items.length?"none":"block";
  items.forEach(m=>addMessage(m.role,m.text,false));
 }
-
 function addMessage(role,text,store=true){
  welcome.style.display="none";
  const row=document.createElement("div");
@@ -276,7 +294,7 @@ function addMessage(role,text,store=true){
  chatScreen.scrollTop=chatScreen.scrollHeight;
  if(store){
   let chat=current();
-  if(!chat){createChat();chat=current();}
+  if(!chat){createChat();chat=current()}
   chat.messages.push({role,text});
   if(chat.messages.length===1)chat.title=text.slice(0,32)+(text.length>32?"…":"");
   chat.updated=Date.now();
@@ -284,7 +302,6 @@ function addMessage(role,text,store=true){
   save();renderHistory();
  }
 }
-
 function reply(text){
  const t=text.toLowerCase();
  if(/привет|здравствуй|добрый день/.test(t))return "Привет! Рад тебя видеть! Чем могу помочь?";
@@ -296,7 +313,6 @@ function reply(text){
  if(/идея|проект/.test(t))return "Можно создать школьный проект об искусственном интеллекте, экологии или космосе. Хочешь, помогу составить план?";
  return "Я получил твоё сообщение: «"+text+"».\n\nСейчас SMART AI работает в демонстрационном режиме. Для настоящих ответов на любые вопросы нужно подключить ИИ-сервер.";
 }
-
 function send(text){
  text=(text||input.value).trim();if(!text)return;
  if(!current())createChat();
@@ -305,24 +321,15 @@ function send(text){
  const answer=reply(text);
  setTimeout(()=>addMessage("assistant",answer),120);
 }
-
 $("sendButton").addEventListener("click",()=>send());
 input.addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}
 });
 input.addEventListener("input",()=>{
  input.style.height="auto";
  input.style.height=Math.min(input.scrollHeight,130)+"px";
 });
 document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>send(b.dataset.prompt)));
-
-$("menuButton").addEventListener("click",()=>{
- sidebar.classList.add("open");overlay.classList.add("show");
-});
-overlay.addEventListener("click",closeMenu);
-$("chatMode").addEventListener("click",showChat);
-$("robotMode").addEventListener("click",showRobot);
-$("newChat").addEventListener("click",createChat);
 
 function speak(text){
  if(!("speechSynthesis" in window))return;
@@ -331,14 +338,12 @@ function speak(text){
  u.lang="ru-RU";u.rate=1;u.pitch=1;
  window.speechSynthesis.speak(u);
 }
-
 function stopRobot(){
  listening=false;
  if(recognition){try{recognition.stop()}catch(e){}}
  $("robotButton").classList.remove("listening");
  $("robotButton").textContent="🎙 Начать разговор";
 }
-
 function startRobot(){
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Speech){$("robotStatus").textContent="Голосовой ввод не поддерживается этим браузером.";return}
@@ -373,8 +378,14 @@ function startRobot(){
  try{recognition.start()}
  catch(e){$("robotStatus").textContent="Не удалось включить микрофон. Попробуй ещё раз."}
 }
-
 $("robotButton").addEventListener("click",startRobot);
+$("menuButton").addEventListener("click",()=>{
+ sidebar.classList.add("open");overlay.classList.add("show");
+});
+overlay.addEventListener("click",closeMenu);
+$("chatMode").addEventListener("click",showChat);
+$("robotMode").addEventListener("click",showRobot);
+$("newChat").addEventListener("click",createChat);
 
 load();
 if(chats.length){
@@ -383,6 +394,15 @@ if(chats.length){
 }else{
  createChat();
 }
+
+/* Показываем заставку и затем открываем приложение */
+const splash=$("splash");
+const app=$("app");
+window.setTimeout(()=>{
+ app.classList.add("ready");
+ splash.classList.add("hide");
+ window.setTimeout(()=>splash.remove(),350);
+},800);
 })();
 </script>
 </body>
